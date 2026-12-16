@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
 import { PFS, profileNodes } from '../lib/site.js';
 import portrait from '../assets/images/jessi.jpg';
 import '../styles/info.css';
@@ -12,6 +13,7 @@ const description = 'Jessi Clover Belgrave is a North London director of Caribbe
       jsonld={profileNodes({ path: 'info', title, description })}
       active="info">
   <h1 class="sr-only">Info — Jessi Clover Belgrave, director</h1>
+  <PageTitle name="info" />
 
   <div class="info-wrap">
     <div class="info-inner">

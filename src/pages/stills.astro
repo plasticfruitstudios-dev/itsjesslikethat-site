@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
 import WorkList from '../components/WorkList.astro';
-import SwitchPill from '../components/SwitchPill.astro';
 import grid from '../data/grid-stills.json';
 import { collectionNodes } from '../lib/site.js';
 import '../styles/grid.css';
@@ -16,7 +16,6 @@ const description = 'Photography by Jessi Clover Belgrave — album artwork, pre
       jsonld={collectionNodes({ path: 'stills', title, description })}
       active="stills">
   <h1 class="sr-only">Stills — photography by Jessi Clover Belgrave</h1>
-  <div class="mega" aria-hidden="true">Stills</div>
+  <PageTitle name="stills" />
   <WorkList grid={grid} projects={bySlug} />
-  <SwitchPill active="stills" slot="after-scripts" />
 </Base>

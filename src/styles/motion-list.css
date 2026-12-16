@@ -1,7 +1,7 @@
 /* the work as a running order (after the wedding Timeline board): home, stills, motion */
 
 .tl {
-  list-style: none; text-align: center; padding: 56px 24px 120px;
+  list-style: none; text-align: center; padding: 56px 24px 80px;
 }
 
 .tl li + li { margin-top: 26px; }
@@ -47,6 +47,6 @@
 }
 
 @media (max-width: 640px) {
-  .tl { padding: 36px 24px 100px; }
+  .tl { padding: 36px 24px 64px; }
   .tl-s { font-size: 12px; }
 }

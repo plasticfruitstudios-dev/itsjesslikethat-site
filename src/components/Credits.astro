@@ -1,6 +1,33 @@
 ---
+// Credits set like the wedding seating plan: the role small in Avant Garde,
+// the names under it in Walter Neue, two columns reading left to right.
+// Each line in the project file is "role - name, name"; the same role on
+// consecutive lines shares one heading. `gap` marks the line after the cast,
+// so the cast before it runs the full width.
 interface Props { credits: { text: string; gap?: boolean }[] }
 const { credits } = Astro.props;
+
+const groups: { role: string; names: string[]; wide: boolean }[] = [];
+for (const c of credits) {
+  if (c.gap && groups.length) groups[groups.length - 1].wide = true;
+  const cut = c.text.indexOf(' - ');
+  const role = cut < 0 ? '' : c.text.slice(0, cut);
+  const names = (cut < 0 ? c.text : c.text.slice(cut + 3)).split(', ');
+  const last = groups[groups.length - 1];
+  if (last && role && last.role === role) last.names.push(...names);
+  else groups.push({ role, names, wide: false });
+}
+// keep double-barrelled names whole when a line wraps
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const whole = (s: string) => esc(s).replace(/\S+-\S+/g, '<span class="nb">$&</span>');
 ---
-{credits.length > 0 && <div class="credits-label">credits</div>}
-{credits.map(c => <div class="credit" style={c.gap ? 'margin-top:20px;' : undefined}>{c.text}</div>)}
+{groups.length > 0 && (
+  <dl class:list={['credits', groups.length < 3 && 'few', groups.length > 12 && 'many']}>
+    {groups.map((g) => (
+      <div class:list={['credit', g.wide && 'wide']}>
+        <dt>{g.role}</dt>
+        {g.wide ? <dd set:html={whole(g.names.join(', '))} /> : g.names.map((n) => <dd set:html={whole(n)} />)}
+      </div>
+    ))}
+  </dl>
+)}

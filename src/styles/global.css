@@ -110,18 +110,31 @@ footer span {
 
 html { scrollbar-gutter: stable; }
 
-/* ---- poster headline, as on the wedding boards ("WELCOME", "TIMELINE") ---- */
-.mega {
-  font-weight: 800; text-transform: uppercase; letter-spacing: -0.025em;
-  line-height: 0.86; text-align: center; color: var(--ink);
-  font-size: clamp(72px, 11vw, 160px); padding: 24px 24px 0;
-}
+/* ---- drawn lettering ---- */
 /* the home name: a drawn wordmark (Wordmark.astro), edge to edge inside the
    100px page margins */
 .wordmark { padding: 24px 100px 0; color: var(--ink); line-height: 0; }
 .wordmark svg { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) { .wordmark { padding: 20px 40px 0; } }
 @media (max-width: 640px) { .wordmark { padding: 14px 20px 0; } }
+/* motion, stills, info (PageTitle.astro) */
+.page-title { padding: 24px 24px 0; color: var(--ink); line-height: 0; text-align: center; }
+.page-title svg { display: inline-block; width: auto; height: clamp(64px, 10vw, 150px); }
+
+/* ---- project credits, after the seating plan (Credits.astro) ---- */
+.credits {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px;
+  margin-top: 32px; text-transform: lowercase; color: var(--ink);
+}
+.credits.few { grid-template-columns: 1fr; }
+.credit.wide { grid-column: 1 / -1; }
+.credit dt {
+  font-family: var(--label); font-weight: 600; font-size: 10px;
+  letter-spacing: 0.06em; line-height: 1.35; color: var(--accent); margin-bottom: 3px;
+}
+.credit dd { font-size: 14px; line-height: 1.3; }
+.credit .nb { white-space: nowrap; }
+.credit dd + dd { margin-top: 2px; }
 
 /* ---- accessibility layer (2026-08 audit) ---- */
 a:focus-visible, button:focus-visible {
@@ -243,16 +256,11 @@ html.lights-down nav:hover { opacity: 1; }
 
 /* keep the site chrome above the morphing covers during view transitions:
    named covers are lifted into the ::view-transition layer and would
-   otherwise paint over the sticky nav and the fixed pill/icon */
+   otherwise paint over the sticky nav and the fixed icon */
 html[data-astro-transition] nav { view-transition-name: site-nav; }
-html[data-astro-transition] .switch-pill { view-transition-name: switch-pill; }
 html[data-astro-transition] #ig-icon { view-transition-name: ig-icon; }
 ::view-transition-group(site-nav),
-::view-transition-group(switch-pill),
 ::view-transition-group(ig-icon) { z-index: 1; }
-/* the UA copies the pill's backdrop-filter onto its group, which doesn't fade:
-   when only one page has the pill a blurred box would linger over the morph */
-::view-transition-group(switch-pill) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* navigating from the open mobile menu: the menu is the curtain, so the old
    state must be the flat menu over the page — no named nav or covers lifted
    above it (the incoming page arrives menu-closed and keeps its names) */

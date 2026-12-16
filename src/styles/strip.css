@@ -83,14 +83,6 @@ body.kind-strip .strip-meta .title {
   font-size: 15px; font-weight: 500; letter-spacing: 0.02em; text-transform: lowercase; color: #0a0a0a; margin-top: 2px;
 }
 
-body.kind-strip .strip-meta .credits-label {
-  font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: lowercase; color: var(--accent); margin-top: 28px;
-}
-
-body.kind-strip .strip-meta .credit {
-  font-size: 13px; font-weight: 500; letter-spacing: 0.02em; text-transform: lowercase; color: #0a0a0a; margin-top: 6px;
-}
-
 body.kind-strip .strip-meta .backlink {
   display: inline-block; margin-top: 30px; font-size: 12px; font-weight: 500;
       letter-spacing: 0.04em; text-transform: lowercase; color: #0a0a0a; opacity: 0.55;
@@ -206,11 +198,15 @@ nav.open ~ main .strip-progress { visibility: hidden; }
   body.kind-strip .strip-img img { scale: 1.05; }
 }
 
-/* ---- signage type: mono label, Extrabold title, Walter Neue credits ---- */
+/* a long list has one screen to fit in beside the photos: three columns */
+@media (min-width: 901px) {
+  body.kind-strip .strip-meta:has(.credits.many) { width: 500px; }
+  body.kind-strip .credits.many { grid-template-columns: repeat(3, 1fr); gap: 14px 20px; margin-top: 24px; }
+}
+
+/* ---- signage type: small label, Extrabold title ---- */
 body.kind-strip .strip-meta .artist { font-family: var(--label); font-weight: 600; text-transform: lowercase; letter-spacing: 0.06em; font-size: 12px; color: var(--accent); }
 body.kind-strip .strip-meta .title { font-family: var(--sans); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; font-size: 34px; line-height: 0.98; color: var(--ink); margin-top: 8px; }
-body.kind-strip .strip-meta .credits-label { font-family: var(--label); font-weight: 600; text-transform: lowercase; letter-spacing: 0.06em; font-size: 11px; color: var(--accent); }
-body.kind-strip .strip-meta .credit { font-family: var(--sans); font-weight: 400; font-size: 14px; letter-spacing: 0; color: var(--ink); }
 body.kind-strip .strip-meta .backlink { font-family: var(--label); font-weight: 600; text-transform: lowercase; letter-spacing: 0.06em; font-size: 11px; color: var(--ink); opacity: 0.7; }
 body.kind-strip .scroll-hint, body.kind-strip .strip-counter { font-family: var(--label); font-weight: 600; text-transform: lowercase; letter-spacing: 0.06em; }
 body.kind-strip footer { border-top-color: rgba(23,16,23,0.35); }

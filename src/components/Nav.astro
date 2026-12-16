@@ -6,6 +6,7 @@ const cls = (k: string) => (active === k ? 'active' : undefined);
 <nav>
   <a href="/" class="logo-wrap"><img src="/assets/logo.webp" alt="Jessi Clover Belgrave" width="300" height="239" /></a>
   <ul class="nav-links">
+    <li><a href="/" class={cls('index')}>all</a></li>
     <li><a href="/stills" class={cls('stills')}>stills</a></li>
     <li><a href="/motion" class={cls('motion')}>motion</a></li>
     <li><a href="/info" class={cls('info')}>info</a></li>
