@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Wordmark from '../components/Wordmark.astro';
 import WorkList from '../components/WorkList.astro';
 import SwitchPill from '../components/SwitchPill.astro';
 import grid from '../data/grid-index.json';
@@ -17,7 +18,7 @@ const ogImage = 'stills/web/ally-salort_cover-large.jpg';
       jsonld={collectionNodes({ path: '', title, description, primaryImage: ogImage, crumbs: false })}
       active="index">
   <h1 class="sr-only">Jessi Clover Belgrave — director &amp; photographer, London</h1>
-  <div class="mega name" aria-hidden="true">Jessi Clover Belgrave</div>
+  <Wordmark />
   <WorkList grid={grid} projects={bySlug} />
   <SwitchPill active="all" slot="after-scripts" />
 </Base>

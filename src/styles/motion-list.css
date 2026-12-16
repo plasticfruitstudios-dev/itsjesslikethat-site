@@ -11,8 +11,8 @@
 }
 
 .tl-s {
-  display: block; font-family: var(--mono); font-weight: 500; font-size: 14px;
-  letter-spacing: 0.08em; text-transform: uppercase;
+  display: block; font-family: var(--label); font-weight: 600; font-size: 14px;
+  letter-spacing: 0.06em; text-transform: lowercase;
 }
 
 .tl-t {

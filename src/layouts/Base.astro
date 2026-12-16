@@ -41,7 +41,9 @@ const shareTitle = ogTitle ?? title;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preload" href="/font/ABCWalterNeue-Extrabold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/font/ABCSimonMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  {/* Adobe Fonts: ITC Avant Garde Gothic Pro Demi for the labels */}
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+  <link rel="stylesheet" href="https://use.typekit.net/xgc5lml.css" />
   {/* shared core as one byte-identical element on every page: the router's
       head-diffing keeps it across navigations, so @font-face and global rules
       are never torn down mid-swap (the stills<->motion restyle flash) */}

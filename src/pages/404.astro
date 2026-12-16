@@ -11,8 +11,8 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       background: var(--bg) url('/assets/paper.jpg') center / cover no-repeat fixed; min-height: 100vh;
-      font-family: 'ABC Simon Mono', ui-monospace, Menlo, monospace;
-      font-weight: 500; color: var(--ink); cursor: url('/assets/cursor.png') 24 8, auto; overflow-x: hidden;
+      font-family: 'itc-avant-garde-gothic-pro', sans-serif;
+      font-weight: 600; color: var(--ink); cursor: url('/assets/cursor.png') 24 8, auto; overflow-x: hidden;
       display: flex; align-items: center; justify-content: center;
     }
     .wrap {
@@ -23,13 +23,13 @@
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
     .wrap img { height: 90px; width: auto; display: block; margin: 0 auto 32px; }
     .wrap p {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--ink); opacity: 0.8;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: lowercase; color: var(--ink); opacity: 0.8;
       margin-bottom: 28px;
     }
     .wrap a {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--ink); text-decoration: none;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: lowercase; color: var(--ink); text-decoration: none;
       opacity: 0.8; border-bottom: 1px solid rgba(23,16,23,0.35);
       padding-bottom: 2px; transition: opacity 0.2s, color 0.2s, border-color 0.2s;
     }
@@ -37,15 +37,7 @@
     @media (prefers-reduced-motion: reduce) { .wrap { animation: none; opacity: 1; transform: none; } }
   </style>
 
-  <style is:inline>
-    @font-face {
-      font-family: 'ABC Simon Mono';
-      src: url('/font/ABCSimonMono-Medium.woff2') format('woff2');
-      font-weight: 500;
-      font-style: normal;
-      font-display: swap;
-    }
-  </style>
+  <link rel="stylesheet" href="https://use.typekit.net/xgc5lml.css" />
 </head>
 <body>
 
